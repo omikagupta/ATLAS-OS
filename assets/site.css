@@ -656,3 +656,5 @@ nav .button[aria-current="page"] {
   overflow-wrap: anywhere;
   min-width: 0;
 }
+
+:root{--paper:#f4f2f7;--surface:#fdfcff;--ink:#302b42;--olive:#55527d;--copper:#865d97;--line:#d7d1df;--mute:#6c6579;--wash:#e9e5f0}.diagram{background:#312c46;color:#faf8ff;border-color:#514c69}.diagram .eyebrow{color:#d4c9ed}.node{border-color:#9e96bc}.node.primary-node{background:#e1dcef;color:#302b42;border-color:#e1dcef}.connector{background:#9e96bc}.dot{background:#c3a7de}.button:hover,button.primary:hover{background:#433d68}.side a.tab-button{display:block;text-decoration:none}.side a[aria-current]{background:var(--wash);border-left:3px solid var(--olive);font-weight:700}.eval-table{overflow:auto;margin:20px 0}.eval-table table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}.eval-table th,.eval-table td{padding:12px;border-bottom:1px solid var(--line)}

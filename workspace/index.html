@@ -7,7 +7,7 @@
       name="description"
       content="ATLAS public demonstration: explore AI workflows with sample data in your browser."
     />
-    <title>Workspace | ATLAS</title>
+    <title>Overview | ATLAS</title>
     <link rel="stylesheet" href="/assets/site.css" />
   </head>
   <body>
@@ -31,7 +31,7 @@
     <main id="main" class="wrap">
       <section class="page-title">
         <p class="eyebrow">Interactive demo</p>
-        <h1>Your workspace.</h1>
+        <h1>Overview.</h1>
         <p class="lede">
           Explore sample knowledge, simulated AI workflows and local
           productivity tools.
@@ -42,70 +42,10 @@
         control, code execution, external model calls or document uploads.
       </p>
       <div class="app-shell">
-        <aside class="side" role="tablist" aria-label="Workspace modules">
-          <p class="eyebrow">Workspace</p>
-          <button
-            id="tab-overview"
-            class="tab-button"
-            role="tab"
-            aria-controls="panel-overview"
-            aria-selected="true"
-            data-tab="overview"
-          >
-            Overview</button
-          ><button
-            id="tab-knowledge"
-            class="tab-button"
-            role="tab"
-            aria-controls="panel-knowledge"
-            aria-selected="false"
-            data-tab="knowledge"
-          >
-            Knowledge</button
-          ><button
-            id="tab-assistant"
-            class="tab-button"
-            role="tab"
-            aria-controls="panel-assistant"
-            aria-selected="false"
-            data-tab="assistant"
-          >
-            Assistant</button
-          ><button
-            id="tab-agents"
-            class="tab-button"
-            role="tab"
-            aria-controls="panel-agents"
-            aria-selected="false"
-            data-tab="agents"
-          >
-            Agent Studio</button
-          ><button
-            id="tab-projects"
-            class="tab-button"
-            role="tab"
-            aria-controls="panel-projects"
-            aria-selected="false"
-            data-tab="projects"
-          >
-            Projects</button
-          ><button
-            id="tab-models"
-            class="tab-button"
-            role="tab"
-            aria-controls="panel-models"
-            aria-selected="false"
-            data-tab="models"
-          >
-            Model Gateway
-          </button>
-        </aside>
+        <aside class="side" aria-label="Workspace modules"><p class="eyebrow">Workspace</p><a class="tab-button" href="/workspace/" aria-current="page">Overview</a><a class="tab-button" href="/workspace/knowledge/">Knowledge</a><a class="tab-button" href="/workspace/assistant/">Assistant</a><a class="tab-button" href="/workspace/agents/">Agent Studio</a><a class="tab-button" href="/workspace/projects/">Projects</a><a class="tab-button" href="/workspace/models/">Model Gateway</a><a class="tab-button" href="/workspace/evaluation/">Routing evaluation</a></aside>
         <div class="app-main">
-          <section
-            class="tab-area"
-            id="panel-overview"
-            role="tabpanel"
-            aria-labelledby="tab-overview"
+          <section class="tab-area" id="panel-overview"
+            
           >
             <h2>Overview</h2>
             <p>Everything in this workspace runs in your browser.</p>
@@ -122,19 +62,14 @@
               assistant and planning simulations.
             </p>
             <div class="toolbar">
-              <button class="primary" data-open="knowledge">
-                Search knowledge</button
-              ><button class="secondary" data-open="agents">
-                Explore agents
-              </button>
+              <a class="button" href="/workspace/knowledge/">Search knowledge</a><a class="button secondary" href="/workspace/agents/">Explore agents</a>
             </div>
           </section>
           <section
             hidden
             class="tab-area"
             id="panel-knowledge"
-            role="tabpanel"
-            aria-labelledby="tab-knowledge"
+            
           >
             <h2>Knowledge</h2>
             <p>
@@ -151,8 +86,7 @@
             hidden
             class="tab-area"
             id="panel-assistant"
-            role="tabpanel"
-            aria-labelledby="tab-assistant"
+            
           >
             <h2>Assistant</h2>
             <span class="status">Deterministic simulation</span>
@@ -177,8 +111,7 @@
             hidden
             class="tab-area"
             id="panel-agents"
-            role="tabpanel"
-            aria-labelledby="tab-agents"
+            
           >
             <h2>Agent studio</h2>
             <span class="status">Planning simulation</span>
@@ -195,14 +128,13 @@
               </select>
             </div>
             <button id="plan" class="primary">Generate plan</button>
-            <ol id="plan-result" aria-live="polite"></ol>
+            <ol id="plan-result" aria-live="polite"></ol><button id="save-plan" class="secondary">Add plan steps to projects</button><p id="plan-status" role="status"></p>
           </section>
           <section
             hidden
             class="tab-area"
             id="panel-projects"
-            role="tabpanel"
-            aria-labelledby="tab-projects"
+            
           >
             <h2>Projects</h2>
             <p>
@@ -222,15 +154,14 @@
                 Clear completed
               </button>
             </div>
-            <div id="tasks" aria-live="polite"></div>
+            <div id="tasks" aria-live="polite"></div><button id="export-tasks" class="secondary">Export task list</button>
             <p id="task-status" role="status"></p>
           </section>
           <section
             hidden
             class="tab-area"
             id="panel-models"
-            role="tabpanel"
-            aria-labelledby="tab-models"
+            
           >
             <h2>Model gateway</h2>
             <span class="status">Illustrative profiles only</span>
@@ -248,9 +179,7 @@
             </div>
             <div class="result" id="profile-result" aria-live="polite"></div>
           </section>
-        </div>
-      </div>
-    </main>
+        <section hidden class="tab-area" id="panel-evaluation"><h2>Routing evaluation</h2><p>Compare illustrative policy decisions for a fixed set of scenarios. No model is called and no real latency or accuracy is measured.</p><div class="field"><label for="routing-policy">Decision policy</label><select id="routing-policy"><option value="balanced">Balanced</option><option value="speed">Speed first</option><option value="privacy">Privacy first</option></select></div><button class="primary" id="evaluate">Evaluate scenarios</button><div id="eval-summary" class="result" aria-live="polite"></div><div class="eval-table"><table><thead><tr><th>Scenario</th><th>Expected profile</th><th>Decision</th><th>Match</th></tr></thead><tbody id="eval-rows"></tbody></table></div><button class="secondary" id="eval-export" disabled>Export evaluation</button></section></div></div></main>
     <footer>
       <div class="wrap">
         <span>ATLAS — public demonstration · Omika Gupta</span

@@ -6,52 +6,7 @@ import {
   parseTasks,
 } from "./logic.js";
 const $ = (id) => document.getElementById(id);
-const tabs = [...document.querySelectorAll("[data-tab]")];
-function switchTab(name, focus = false) {
-  if (!tabs.some((t) => t.dataset.tab === name)) name = "overview";
-  for (const t of tabs) {
-    const active = t.dataset.tab === name;
-    t.setAttribute("aria-selected", String(active));
-    t.tabIndex = active ? 0 : -1;
-    $("panel-" + t.dataset.tab).hidden = !active;
-    if (active && focus) t.focus();
-  }
-  if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
-}
-tabs.forEach((t, i) => {
-  t.addEventListener("click", () => switchTab(t.dataset.tab));
-  t.addEventListener("keydown", (e) => {
-    if (
-      ![
-        "ArrowRight",
-        "ArrowLeft",
-        "ArrowDown",
-        "ArrowUp",
-        "Home",
-        "End",
-      ].includes(e.key)
-    )
-      return;
-    e.preventDefault();
-    const next =
-      e.key === "Home"
-        ? 0
-        : e.key === "End"
-          ? tabs.length - 1
-          : (i +
-              (["ArrowRight", "ArrowDown"].includes(e.key) ? 1 : -1) +
-              tabs.length) %
-            tabs.length;
-    switchTab(tabs[next].dataset.tab, true);
-  });
-});
-document
-  .querySelectorAll("[data-open]")
-  .forEach((b) =>
-    b.addEventListener("click", () => switchTab(b.dataset.open, true)),
-  );
-window.addEventListener("hashchange", () => switchTab(location.hash.slice(1)));
-switchTab(location.hash.slice(1));
+
 function elt(tag, text, className) {
   const e = document.createElement(tag);
   if (text !== undefined) e.textContent = text;
@@ -151,3 +106,7 @@ function renderProfile() {
 }
 $("profile").addEventListener("change", renderProfile);
 renderProfile();
+
+const scenarios=[{name:'Simple factual lookup',complex:false,private:false,expected:'quick'},{name:'Multi-step code review',complex:true,private:false,expected:'reasoning'},{name:'Private project notes',complex:false,private:true,expected:'local'},{name:'Confidential architecture review',complex:true,private:true,expected:'local'},{name:'Compare technical trade-offs',complex:true,private:false,expected:'reasoning'}];let outcomes=[];function decide(s,p){if(s.private)return 'local';if(p==='speed')return 'quick';if(p==='privacy')return 'local';return s.complex?'reasoning':'quick'}$('evaluate').onclick=()=>{const policy=$('routing-policy').value;outcomes=scenarios.map(s=>({...s,decision:decide(s,policy)}));const host=$('eval-rows');host.replaceChildren();for(const r of outcomes){const tr=elt('tr');for(const v of [r.name,r.expected,r.decision,r.decision===r.expected?'Match':'Different'])tr.append(elt('td',v));host.append(tr)}$('eval-summary').textContent=outcomes.filter(r=>r.expected===r.decision).length+' / '+outcomes.length+' expected policy decisions matched (synthetic fixtures).';$('eval-export').disabled=false};$('eval-export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({policy:$('routing-policy').value,mode:'simulation',outcomes},null,2)],{type:'application/json'}));const b=elt('a');b.href=url;b.download='atlas-routing-evaluation.json';b.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+
+$('save-plan').onclick=()=>{const steps=createPlan($('goal').value);let added=0;for(const step of steps){if(tasks.length>=100)break;if(!tasks.some(t=>t.name===step)){tasks.push({id:crypto.randomUUID(),name:step,done:false});added++}}persist();renderTasks();$('plan-status').textContent=added+' steps added. Open Projects to review.'};$('export-tasks').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(tasks,null,2)],{type:'application/json'}));const b=elt('a');b.href=u;b.download='atlas-project-tasks.json';b.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};

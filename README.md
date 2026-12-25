@@ -66,3 +66,8 @@ Use the existing atlas-os-public-demo project, framework Other, repository root,
 ATLAS-OS is a permitted adaptation of an existing system concept, with permission reported by Omika Gupta. The upstream README references MIT, but no corresponding license file was found in that revision. No license is asserted on the original author’s behalf.
 
 This independent repository imports the AI-assisted static demonstration from Omika’s Vercel deployment. It does not copy the upstream application. Adaptation work includes source recovery, accessibility and copy revisions, regression testing, screenshots, documentation and release configuration. The final test was reconstructed from a partial deployment export.
+
+
+## Multi-page public workspace
+
+Workspace modules now have dedicated URLs under `/workspace/`: knowledge, assistant, agents, projects, models and evaluation. Planner steps can be added to local tasks; routing evaluation compares deterministic policies on synthetic scenarios and can export results.
