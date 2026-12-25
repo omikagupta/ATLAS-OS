@@ -3,6 +3,7 @@ await rm("dist", { recursive: true, force: true });
 await mkdir("dist");
 for (const name of [
   "index.html",
+  "intro.css",
   "features",
   "architecture",
   "docs",
