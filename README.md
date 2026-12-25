@@ -1,8 +1,8 @@
 # ATLAS-OS · Public workspace
 
-[Live demo](https://atlas-os-public-demo.vercel.app/) · [Workspace](https://atlas-os-public-demo.vercel.app/workspace/) · [Guide](https://atlas-os-public-demo.vercel.app/docs/) · [Original system](https://github.com/Pushpit1/ATLAS-OS)
+[Live demo](https://atlas-os-public-demo.vercel.app/) · [Workspace](https://atlas-os-public-demo.vercel.app/workspace/) · [Guide](https://atlas-os-public-demo.vercel.app/docs/)
 
-A browser-only adaptation of Pushpit1’s ATLAS-OS concept for Omika Gupta’s portfolio. Explore Home, Features, Architecture, Workspace, Documentation and About. The UI uses limestone backgrounds, charcoal text, olive actions and copper accents.
+A browser-only adaptation of an existing ATLAS-OS concept for Omika Gupta’s portfolio. Explore Home, Features, Architecture, Workspace, Documentation and About. The UI uses limestone backgrounds, charcoal text, olive actions and copper accents.
 
 ![Desktop view of ATLAS and its system map](screenshots/home.png)
 
@@ -63,6 +63,6 @@ Use the existing atlas-os-public-demo project, framework Other, repository root,
 
 ## Attribution
 
-Original ATLAS-OS by [Pushpit1](https://github.com/Pushpit1/ATLAS-OS/tree/3846db3321246fb540ecd0b72cdf866c764b8b87), adapted with permission reported by Omika Gupta. The upstream README references MIT, but no corresponding license file was found in that revision. No license is asserted on the original author’s behalf.
+ATLAS-OS is a permitted adaptation of an existing system concept, with permission reported by Omika Gupta. The upstream README references MIT, but no corresponding license file was found in that revision. No license is asserted on the original author’s behalf.
 
 This independent repository imports the AI-assisted static demonstration from Omika’s Vercel deployment. It does not copy the upstream application. Adaptation work includes source recovery, accessibility and copy revisions, regression testing, screenshots, documentation and release configuration. The final test was reconstructed from a partial deployment export.

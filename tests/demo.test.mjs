@@ -41,7 +41,7 @@ test("all routes and links are defined", async () => {
   ]) {
     let html = await readFile(route + "index.html", "utf8");
     assert.match(html, /<title>/);
-    assert.match(html, /Pushpit1/);
+    assert.match(html, /ATLAS — public demonstration · Omika Gupta/);
     for (const m of html.matchAll(/href="(\/[a-z-]*\/?)(?:#[a-z-]+)?"/g)) {
       const path = m[1].slice(1) + "index.html";
       await readFile(path, "utf8");
